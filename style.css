@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Special Elite', cursive;
+    position: relative;
+}
+
+/* Stars container */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: #8B0000;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: twinkle 3s infinite ease-in-out;
+    box-shadow: 0 0 15px #8B0000, 0 0 30px #8B0000;
+}
+
+.grey-star {
+    background-color: #808080;
+    box-shadow: 0 0 15px #808080, 0 0 30px #808080;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Spirals container */
+.spirals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.spiral {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 3px solid rgba(139, 0, 0, 0.6);
+    border-radius: 50%;
+    animation: spin 15s linear infinite, wiggle 4s ease-in-out infinite;
+}
+
+.spiral::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    height: 70%;
+    border: 2px solid rgba(139, 0, 0, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.spiral::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40%;
+    height: 40%;
+    border: 2px solid rgba(139, 0, 0, 0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(2deg); }
+    50% { transform: scale(0.9) rotate(-2deg); }
+    75% { transform: scale(1.05) rotate(1deg); }
+}
+
+/* Content */
+.content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+    text-align: center;
+}
+
+.grunge-title {
+    font-size: 6rem;
+    color: #DC143C;
+    text-shadow: 
+        3px 3px 0px #8B0000,
+        6px 6px 10px rgba(220, 20, 60, 0.5),
+        -2px -2px 0px rgba(139, 0, 0, 0.7);
+    letter-spacing: 8px;
+    margin-bottom: 30px;
+    filter: contrast(1.2);
+    animation: glitch 5s infinite;
+    position: relative;
+}
+
+.grunge-title::before {
+    content: 'WELCOME';
+    position: absolute;
+    left: 2px;
+    text-shadow: -2px 0 #8B0000;
+    top: 0;
+    color: #DC143C;
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+    animation: noise-anim 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch {
+    0%, 95%, 100% { transform: translate(0); }
+    97% { transform: translate(-1px, 1px); }
+    98% { transform: translate(1px, -1px); }
+    99% { transform: translate(-1px, -1px); }
+}
+
+@keyframes noise-anim {
+    0% { clip: rect(42px, 9999px, 44px, 0); }
+    5% { clip: rect(12px, 9999px, 59px, 0); }
+    10% { clip: rect(48px, 9999px, 29px, 0); }
+    15% { clip: rect(42px, 9999px, 73px, 0); }
+    20% { clip: rect(63px, 9999px, 27px, 0); }
+    25% { clip: rect(34px, 9999px, 55px, 0); }
+    30% { clip: rect(86px, 9999px, 73px, 0); }
+    35% { clip: rect(20px, 9999px, 20px, 0); }
+    40% { clip: rect(26px, 9999px, 60px, 0); }
+    45% { clip: rect(25px, 9999px, 66px, 0); }
+    50% { clip: rect(57px, 9999px, 98px, 0); }
+    55% { clip: rect(5px, 9999px, 46px, 0); }
+    60% { clip: rect(82px, 9999px, 31px, 0); }
+    65% { clip: rect(54px, 9999px, 27px, 0); }
+    70% { clip: rect(28px, 9999px, 99px, 0); }
+    75% { clip: rect(45px, 9999px, 69px, 0); }
+    80% { clip: rect(23px, 9999px, 85px, 0); }
+    85% { clip: rect(54px, 9999px, 84px, 0); }
+    90% { clip: rect(45px, 9999px, 47px, 0); }
+    95% { clip: rect(37px, 9999px, 20px, 0); }
+    100% { clip: rect(4px, 9999px, 91px, 0); }
+}
+
+.grunge-text {
+    font-size: 1.8rem;
+    color: #B22222;
+    text-shadow: 
+        2px 2px 4px #000000,
+        0 0 10px rgba(178, 34, 34, 0.5);
+    letter-spacing: 4px;
+    margin: 20px 0;
+    filter: contrast(1.1);
+}
+
+.divider {
+    width: 300px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        #8B0000 20%, 
+        #DC143C 50%, 
+        #8B0000 80%, 
+        transparent);
+    margin: 40px 0;
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grunge-title {
+        font-size: 3rem;
+        letter-spacing: 4px;
+    }
+    
+    .grunge-text {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+    
+    .divider {
+        width: 200px;
+    }
+}
